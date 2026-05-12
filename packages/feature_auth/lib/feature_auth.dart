@@ -17,3 +17,7 @@ export 'src/data/repositories/auth_repository_impl.dart';
 export 'src/presentation/bloc/auth/auth_bloc.dart';
 export 'src/presentation/pages/login_page.dart';
 export 'src/presentation/pages/register_page.dart';
+
+// DI
+export 'src/di/injection.dart';
+export 'src/di/injection.module.dart';

@@ -11,6 +11,11 @@ dependencies:
   flutter:
     sdk: flutter
 
+  feature_auth:
+    path: ../feature_auth
+  feature_home:
+    path: ../feature_home
+
   # Network
   dio: ^5.7.0
   pretty_dio_logger: ^1.4.0

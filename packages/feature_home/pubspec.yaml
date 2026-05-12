@@ -19,7 +19,6 @@ dependencies:
     path: ../shared_ui
 
   # DI
-  get_it: ^8.0.2
   injectable: ^2.5.0
 
   # State management
