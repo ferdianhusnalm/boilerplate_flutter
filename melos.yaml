@@ -1,0 +1,53 @@
+name: flutter_boilerplate
+repository: https://github.com/your-org/flutter_boilerplate
+
+packages:
+  - apps/**
+  - packages/**
+
+ide:
+  intellij:
+    enabled: true
+
+command:
+  version:
+    workspaceChangelog: true
+
+scripts:
+  # --- Code generation ---
+  generate:
+    run: melos exec --depends-on="build_runner" -- dart run build_runner build --delete-conflicting-outputs
+    description: Run build_runner for all packages
+
+  generate:watch:
+    run: melos exec --depends-on="build_runner" -- dart run build_runner watch --delete-conflicting-outputs
+    description: Watch mode build_runner for all packages
+
+  # --- Testing ---
+  test:
+    run: melos exec --depends-on="flutter_test" -- flutter test
+    description: Run tests for all packages
+
+  test:coverage:
+    run: melos exec --depends-on="flutter_test" -- flutter test --coverage
+    description: Run tests with coverage
+
+  # --- Linting ---
+  lint:
+    run: melos exec -- flutter analyze
+    description: Analyze all packages
+
+  fix:
+    run: melos exec -- dart fix --apply
+    description: Apply dart fixes to all packages
+
+  # --- Clean ---
+  clean:all:
+    run: melos exec -- flutter clean
+    description: Clean all packages
+
+  # --- Get dependencies ---
+  get:
+    run: melos exec -- flutter pub get
+    description: Get dependencies for all packages
+sdkPath: .fvm/flutter_sdk
